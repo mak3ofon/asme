@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Download ASME AI — private, offline intelligence with personal memory for Android."
+    />
+    <title>Download ASME AI</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap");
+
+      :root {
+        --background: #000000;
+        --foreground: #ffffff;
+        --muted: rgba(255, 255, 255, 0.62);
+        --faint: rgba(255, 255, 255, 0.38);
+        --accent: #9747ff;
+        --accent-bright: #bd8bff;
+        --accent-deep: #5b18c8;
+        --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-serif: "Instrument Serif", Georgia, serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        min-height: 100%;
+        background: var(--background);
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100svh;
+        margin: 0;
+        overflow-x: hidden;
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        letter-spacing: -0.01em;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      .page {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 100svh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 44%, rgba(101, 38, 211, 0.12), transparent 36%),
+          #000;
+      }
+
+      .background-video,
+      .background-video::after,
+      .fallback-light,
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .background-video {
+        z-index: -5;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .background-video video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.035);
+        filter: saturate(0.85) contrast(1.1) brightness(0.58) hue-rotate(14deg);
+        transition: opacity 1.8s var(--ease-out);
+      }
+
+      .background-video video.is-ready {
+        opacity: 0.72;
+      }
+
+      .background-video::after {
+        content: "";
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.08) 34%, rgba(0, 0, 0, 0.58) 100%),
+          radial-gradient(circle at 50% 48%, transparent 12%, rgba(0, 0, 0, 0.58) 82%);
+      }
+
+      .fallback-light {
+        z-index: -4;
+        overflow: hidden;
+        opacity: 0.88;
+        background:
+          radial-gradient(ellipse 62% 44% at 14% 20%, rgba(104, 39, 214, 0.2), transparent 68%),
+          radial-gradient(ellipse 58% 46% at 88% 72%, rgba(122, 48, 232, 0.16), transparent 72%),
+          radial-gradient(circle at 50% 48%, rgba(151, 71, 255, 0.07), transparent 35%);
+      }
+
+      .fallback-light::before,
+      .fallback-light::after {
+        content: "";
+        position: absolute;
+        width: min(86vw, 940px);
+        height: min(34vw, 380px);
+        border: 1px solid rgba(158, 88, 255, 0.16);
+        border-radius: 50%;
+        filter: blur(1px) drop-shadow(0 0 42px rgba(125, 44, 255, 0.18));
+        animation: breathe 10s ease-in-out infinite alternate;
+      }
+
+      .fallback-light::before {
+        top: 2%;
+        left: -22%;
+        transform: rotate(30deg);
+      }
+
+      .fallback-light::after {
+        right: -28%;
+        bottom: 4%;
+        transform: rotate(-24deg);
+        animation-delay: -5s;
+      }
+
+      .grain {
+        z-index: -2;
+        opacity: 0.16;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+      }
+
+      .liquid-glass {
+        position: relative;
+        overflow: hidden;
+        border: none;
+        background: rgba(255, 255, 255, 0.018);
+        background-blend-mode: luminosity;
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.11),
+          0 18px 80px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px) saturate(145%);
+        -webkit-backdrop-filter: blur(10px) saturate(145%);
+      }
+
+      .liquid-glass::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        padding: 1.2px;
+        border-radius: inherit;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.45) 0%,
+          rgba(255, 255, 255, 0.15) 20%,
+          rgba(255, 255, 255, 0) 40%,
+          rgba(255, 255, 255, 0) 60%,
+          rgba(255, 255, 255, 0.15) 80%,
+          rgba(255, 255, 255, 0.45) 100%
+        );
+        content: "";
+        pointer-events: none;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .liquid-glass > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .glass-pill {
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: none;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        padding: max(18px, env(safe-area-inset-top)) 22px 10px;
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: nav-in 0.9s 0.08s var(--ease-out) forwards;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 1040px);
+        min-height: 58px;
+        margin-inline: auto;
+        padding: 10px 22px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 29px;
+        height: 29px;
+        overflow: visible;
+        filter: drop-shadow(0 0 13px rgba(151, 71, 255, 0.46));
+      }
+
+      .brand-mark path,
+      .brand-mark line {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .brand-name {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 980px);
+        margin-inline: auto;
+        padding: clamp(32px, 6vh, 68px) 24px 36px;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero h1 {
+        max-width: 920px;
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(58px, 7.2vw, 104px);
+        font-weight: 400;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        opacity: 0;
+        transform: translateY(24px);
+        animation: rise-in 1s 0.22s var(--ease-out) forwards;
+      }
+
+      .hero h1 em {
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.96);
+      }
+
+      .hero-copy {
+        max-width: 600px;
+        margin: 24px auto 0;
+        color: var(--muted);
+        font-size: clamp(15px, 1.7vw, 19px);
+        font-weight: 300;
+        line-height: 1.6;
+        letter-spacing: -0.015em;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise-in 0.9s 0.38s var(--ease-out) forwards;
+      }
+
+      .download-card {
+        width: min(100%, 500px);
+        margin-top: clamp(32px, 5vh, 52px);
+        padding: 25px;
+        border-radius: 34px;
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+        animation: card-in 1s 0.54s var(--ease-out) forwards;
+      }
+
+      .download-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 20px;
+        color: rgba(255, 255, 255, 0.57);
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+      }
+
+      .android-icon {
+        width: 42px;
+        height: 42px;
+        color: rgba(255, 255, 255, 0.44);
+        filter: drop-shadow(0 0 16px rgba(151, 71, 255, 0.38));
+      }
+
+      .download-button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        min-height: 72px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 999px;
+        background:
+          linear-gradient(#111016, #111016) padding-box,
+          linear-gradient(105deg, #8140ed 0%, #d6b8ff 35%, #6a1fe0 65%, #cda7ff 100%) border-box;
+        border: 1px solid transparent;
+        color: #fff;
+        font-size: clamp(17px, 2vw, 20px);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+          0 0 34px rgba(135, 54, 255, 0.28),
+          0 18px 44px rgba(0, 0, 0, 0.32);
+        isolation: isolate;
+        transition:
+          transform 0.35s var(--ease-out),
+          box-shadow 0.35s ease,
+          color 0.35s ease;
+      }
+
+      .download-button::before {
+        position: absolute;
+        z-index: -1;
+        inset: -60% -20%;
+        background: conic-gradient(
+          from 110deg,
+          transparent 0deg,
+          rgba(151, 71, 255, 0.08) 75deg,
+          rgba(232, 216, 255, 0.28) 115deg,
+          transparent 165deg
+        );
+        content: "";
+        animation: iridescence 5.8s linear infinite;
+      }
+
+      .download-button::after {
+        position: absolute;
+        inset: 1px;
+        z-index: -1;
+        border-radius: inherit;
+        background: linear-gradient(110deg, rgba(255, 255, 255, 0.055), rgba(151, 71, 255, 0.08), rgba(255, 255, 255, 0.02));
+        content: "";
+      }
+
+      .download-button:hover {
+        transform: translateY(-3px) scale(1.008);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+          0 0 48px rgba(151, 71, 255, 0.42),
+          0 24px 54px rgba(0, 0, 0, 0.36);
+      }
+
+      .download-button:active {
+        transform: translateY(0) scale(0.988);
+      }
+
+      .download-button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 5px;
+      }
+
+      .download-button.is-complete {
+        color: #e9dbff;
+        cursor: default;
+      }
+
+      .button-text {
+        transition: opacity 0.24s ease, transform 0.35s var(--ease-out);
+      }
+
+      .download-button.is-changing .button-text {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      .install-note {
+        display: grid;
+        grid-template-rows: 0fr;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 300;
+        line-height: 1.5;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.6s var(--ease-out),
+          margin-top 0.6s var(--ease-out),
+          opacity 0.45s ease;
+      }
+
+      .install-note span {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .install-note.is-visible {
+        grid-template-rows: 1fr;
+        margin-top: 17px;
+        opacity: 1;
+      }
+
+      .site-footer {
+        position: relative;
+        z-index: 2;
+        padding: 18px 20px max(24px, env(safe-area-inset-bottom));
+        color: var(--faint);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-align: center;
+        text-transform: uppercase;
+        opacity: 0;
+        animation: fade-in 1s 0.85s ease forwards;
+      }
+
+      @keyframes nav-in {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes rise-in {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes card-in {
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes fade-in {
+        to { opacity: 1; }
+      }
+
+      @keyframes breathe {
+        to { opacity: 0.45; transform: translateX(5%) rotate(20deg) scale(1.08); }
+      }
+
+      @keyframes iridescence {
+        to { transform: rotate(360deg); }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          min-height: 100dvh;
+        }
+
+        .site-header {
+          padding-inline: 14px;
+        }
+
+        .nav-inner {
+          min-height: 52px;
+          width: min(100%, 360px);
+          padding: 8px 18px;
+        }
+
+        .brand-mark {
+          width: 26px;
+          height: 26px;
+        }
+
+        .brand-name {
+          font-size: 15px;
+        }
+
+        .hero {
+          align-items: flex-start;
+          padding: clamp(34px, 7vh, 70px) 18px 24px;
+        }
+
+        .hero h1 {
+          max-width: 390px;
+          font-size: clamp(49px, 14.5vw, 72px);
+          line-height: 0.94;
+        }
+
+        .hero-copy {
+          max-width: 340px;
+          margin-top: 20px;
+          font-size: 15px;
+          line-height: 1.55;
+        }
+
+        .download-card {
+          width: min(100%, 380px);
+          margin-top: 34px;
+          padding: 16px;
+          border-radius: 27px;
+        }
+
+        .download-meta {
+          gap: 10px;
+          margin: 2px 0 15px;
+          font-size: 11px;
+        }
+
+        .android-icon {
+          width: 34px;
+          height: 34px;
+        }
+
+        .download-button {
+          min-height: 64px;
+        }
+
+        .site-footer {
+          font-size: 9px;
+          letter-spacing: 0.18em;
+        }
+      }
+
+      @media (max-height: 720px) and (min-width: 641px) {
+        .hero {
+          padding-top: 20px;
+          padding-bottom: 18px;
+        }
+
+        .hero h1 {
+          font-size: clamp(54px, 7vw, 82px);
+        }
+
+        .download-card {
+          margin-top: 26px;
+          padding: 18px;
+        }
+
+        .download-meta {
+          margin-bottom: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .background-video video {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <div class="background-video" aria-hidden="true">
+        <video id="backgroundVideo" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="fallback-light" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <nav class="nav-inner liquid-glass glass-pill" aria-label="ASME download">
+          <a class="brand" href="#download" aria-label="ASME download home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandStroke" x1="8" y1="58" x2="51" y2="8">
+                  <stop offset="0" stop-color="#c9c2d4" />
+                  <stop offset="0.5" stop-color="#ffffff" />
+                  <stop offset="1" stop-color="#e4d8f6" />
+                </linearGradient>
+              </defs>
+              <path d="M10 55 L32 8 L54 55" fill="none" stroke="url(#brandStroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="20" y1="39" x2="44" y2="39" stroke="#9747ff" stroke-width="7" stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">ASME</span>
+          </a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-content">
+          <h1 id="heroTitle">Private intelligence.<br /><em>Entirely yours.</em></h1>
+          <p class="hero-copy">
+            A private AI with memory, built to live entirely on your Android device.
+          </p>
+
+          <div class="download-card liquid-glass" id="download">
+            <div class="download-meta">
+              <svg class="android-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+                  <path d="M18 27h28v22a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V27Z" />
+                  <path d="M20 27c1.4-8.2 6-12.3 12-12.3S42.6 18.8 44 27" />
+                  <path d="m23 9 4 6M41 9l-4 6M12 30v15M52 30v15M25 55v6M39 55v6" />
+                  <circle cx="26" cy="22" r="1.4" fill="currentColor" stroke="none" />
+                  <circle cx="38" cy="22" r="1.4" fill="currentColor" stroke="none" />
+                </g>
+              </svg>
+              <span>Android APK download</span>
+            </div>
+
+            <a
+              class="download-button"
+              id="downloadButton"
+              href="ASME.apk"
+              download="ASME.apk"
+              aria-describedby="installNote"
+            >
+              <span class="button-text">Download ASME</span>
+            </a>
+
+            <p class="install-note" id="installNote" aria-live="polite">
+              <span>Just open the ASME.apk file and install the app on your phone!</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">ASME DOWNLOAD © BY TRIED.</footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+    <script>
+      (() => {
+        // FREE NEOCITIES SETUP:
+        // Upload ASME.apk as a GitHub Release asset, then replace the value below
+        // with its direct https://github.com/.../releases/download/.../ASME.apk URL.
+        // Only this index.html file then needs to be uploaded to Neocities.
+        const ASME_APK_URL = "ASME.apk";
+
+        const video = document.getElementById("backgroundVideo");
+        const stream = "https://stream.mux.com/kimF2ha9zLrX64H00UgLGPflCzNtl1T0215MlAmeOztv8.m3u8";
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const isFreeNeocitiesHost = window.location.hostname.endsWith(".neocities.org");
+
+        if (!reduceMotion) {
+          const revealVideo = () => video.classList.add("is-ready");
+          video.addEventListener("playing", revealVideo, { once: true });
+
+          if (video.canPlayType("application/vnd.apple.mpegurl")) {
+            video.src = stream;
+          } else if (!isFreeNeocitiesHost && window.Hls && window.Hls.isSupported()) {
+            const hls = new window.Hls({
+              enableWorker: true,
+              lowLatencyMode: true,
+              backBufferLength: 30,
+            });
+            hls.loadSource(stream);
+            hls.attachMedia(video);
+            hls.on(window.Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+            window.addEventListener("pagehide", () => hls.destroy(), { once: true });
+          }
+        }
+
+        const button = document.getElementById("downloadButton");
+        const note = document.getElementById("installNote");
+        const buttonText = button.querySelector(".button-text");
+        button.href = ASME_APK_URL;
+
+        button.addEventListener("click", () => {
+          if (button.classList.contains("is-complete")) return;
+
+          button.classList.add("is-changing");
+          window.setTimeout(() => {
+            buttonText.textContent = "Thanks for downloading!";
+            button.classList.remove("is-changing");
+            button.classList.add("is-complete");
+            note.classList.add("is-visible");
+          }, 220);
+        });
+      })();
+    </script>
+  </body>
+</html>
